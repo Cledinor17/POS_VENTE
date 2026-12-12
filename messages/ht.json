@@ -384,6 +384,8 @@
     "warning_ar_summary": "Rezime kreyans"
   },
   "customers": {
+    "optional_details": "Enfòmasyon opsyonèl",
+    "quick_create_desc": "Non kliyan an sifi pou kreye fich li. Ajoute lòt enfòmasyon sèlman si sa nesesè.",
     "reference": {"table_code":"Kòd kliyan","table_email":"Imèl","toolbar":"Rechèch ak aksyon kliyan","loyalty_rules":"Règ fidelite","import":"Enpòte","table_phone":"Telefòn","table_loyalty":"Pwen fidelite","table_credit":"Kredi","points_balance":"{count} pwen","credit_clear":"Pa gen dèt","credit_error":"Balans kredi yo pa disponib pou kounye a. Rechaje paj la pou eseye ankò.","credit_restricted":"Ou bezwen aksè nan rapò yo pou wè balans kredi yo.","credit_loading":"Balans lan ap chaje…"},
     "page_title": "Kliyan & fidelite",
     "page_subtitle": "Jwenn kliyan ou yo, pwen fidelite yo ak kredi yo nan yon sèl kote.",

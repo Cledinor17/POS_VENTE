@@ -452,7 +452,7 @@ export default function CustomersPage() {
 
   async function handleCreate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!businessSlug) return;
+    if (!businessSlug || saving) return;
     if (isEditingCustomer && !canEditCustomers) {
       setFormError(t("no_edit_permission"));
       return;
@@ -639,7 +639,7 @@ export default function CustomersPage() {
                   {isEditingCustomer ? t("modal_edit_title") : t("modal_create_title")}
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
-                  {isEditingCustomer ? t("modal_edit_desc") : t("modal_create_desc")}
+                  {isEditingCustomer ? t("modal_edit_desc") : t("quick_create_desc")}
                 </p>
               </div>
               <button
@@ -705,7 +705,50 @@ export default function CustomersPage() {
                 >
                     <div className="min-h-0 overflow-y-auto pr-1" style={{ width: `${100 / CUSTOMER_FORM_STEPS.length}%` }}>
                       <div className="space-y-3 sm:space-y-4">
-                        <div className="rounded-xl border border-slate-200 p-3 space-y-3 sm:p-4">
+                        <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
+                          <input
+                            value={form.name}
+                            onChange={(event) => updateFormField("name", event.target.value)}
+                            placeholder={t("name_placeholder")}
+                            autoComplete="name"
+                            maxLength={190}
+                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:col-span-2"
+                          />
+                          <input
+                            value={form.companyName}
+                            onChange={(event) => updateFormField("companyName", event.target.value)}
+                            placeholder={t("company_placeholder")}
+                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                          />
+                          {isEditingCustomer ? (
+                          <input
+                            value={form.code}
+                            readOnly
+                            disabled
+                            placeholder={isEditingCustomer ? t("code_placeholder_edit") : t("code_placeholder_new")}
+                            className="w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-3 py-2.5 text-slate-500 outline-none"
+                          />
+                          ) : null}
+                          <input
+                            value={form.email}
+                            onChange={(event) => updateFormField("email", event.target.value)}
+                            placeholder={t("email_placeholder")}
+                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:col-span-2"
+                          />
+                          <PhoneField
+                            value={form.phone}
+                            onChange={(value) => updateFormField("phone", value)}
+                            placeholder={t("phone_placeholder")}
+                          />
+                          <input
+                            value={form.taxNumber}
+                            onChange={(event) => updateFormField("taxNumber", event.target.value)}
+                            placeholder={t("tax_number_placeholder")}
+                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                          />
+                        </div>
+                        <details className="rounded-xl border border-slate-200 p-3 space-y-3 sm:p-4">
+                          <summary className="cursor-pointer text-sm font-semibold text-slate-700">{t("identity_section_title")} · {t("optional_details")}</summary>
                           <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                             <div className="space-y-1">
                               <h3 className="text-sm font-semibold text-slate-900">{t("identity_section_title")}</h3>
@@ -772,46 +815,7 @@ export default function CustomersPage() {
                               compact
                             />
                           </div>
-                        </div>
-
-                        <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
-                          <input
-                            value={form.code}
-                            readOnly
-                            disabled
-                            placeholder={isEditingCustomer ? t("code_placeholder_edit") : t("code_placeholder_new")}
-                            className="w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-3 py-2.5 text-slate-500 outline-none"
-                          />
-                          <input
-                            value={form.companyName}
-                            onChange={(event) => updateFormField("companyName", event.target.value)}
-                            placeholder={t("company_placeholder")}
-                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-                          />
-                          <input
-                            value={form.name}
-                            onChange={(event) => updateFormField("name", event.target.value)}
-                            placeholder={t("name_placeholder")}
-                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:col-span-2"
-                          />
-                          <input
-                            value={form.email}
-                            onChange={(event) => updateFormField("email", event.target.value)}
-                            placeholder={t("email_placeholder")}
-                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:col-span-2"
-                          />
-                          <PhoneField
-                            value={form.phone}
-                            onChange={(value) => updateFormField("phone", value)}
-                            placeholder={t("phone_placeholder")}
-                          />
-                          <input
-                            value={form.taxNumber}
-                            onChange={(event) => updateFormField("taxNumber", event.target.value)}
-                            placeholder={t("tax_number_placeholder")}
-                            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-                          />
-                        </div>
+                        </details>
                       </div>
                     </div>
 
@@ -971,7 +975,7 @@ export default function CustomersPage() {
                   >
                     {t("next")}
                   </button>
-                ) : (
+                ) : null}
                   <button
                     type="submit"
                     disabled={saving}
@@ -985,7 +989,6 @@ export default function CustomersPage() {
                         ? t("submit_update")
                         : t("submit_create")}
                   </button>
-                )}
               </div>
             </div>
           </form>

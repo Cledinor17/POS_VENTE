@@ -384,6 +384,8 @@
     "warning_ar_summary": "AR summary"
   },
   "customers": {
+    "optional_details": "Optional details",
+    "quick_create_desc": "A name is enough to create a customer. Add other details only if needed.",
     "reference": {"table_code":"Customer code","table_email":"Email","toolbar":"Customer search and actions","loyalty_rules":"Loyalty rules","import":"Import","table_phone":"Phone","table_loyalty":"Loyalty points","table_credit":"Credit","points_balance":"{count} pts","credit_clear":"Up to date","credit_error":"Credit balances are currently unavailable. Reload the page to try again.","credit_restricted":"Viewing credit balances requires reports access.","credit_loading":"Loading balance…"},
     "page_title": "Customers & loyalty",
     "page_subtitle": "Find your customers, their loyalty points and outstanding credit in one place.",

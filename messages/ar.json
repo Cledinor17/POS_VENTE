@@ -384,6 +384,8 @@
     "warning_ar_summary": "ملخص الذمم المدينة"
   },
   "customers": {
+    "optional_details": "بيانات اختيارية",
+    "quick_create_desc": "يكفي الاسم لإنشاء عميل. أضف البيانات الأخرى عند الحاجة.",
     "reference": {"table_code":"رمز العميل","table_email":"البريد الإلكتروني","toolbar":"البحث وإجراءات العملاء","loyalty_rules":"قواعد الولاء","import":"استيراد","table_phone":"الهاتف","table_loyalty":"نقاط الولاء","table_credit":"الديون","points_balance":"{count} نقطة","credit_clear":"لا توجد ديون","credit_error":"أرصدة الديون غير متاحة حالياً. أعد تحميل الصفحة للمحاولة مجدداً.","credit_restricted":"يتطلب عرض أرصدة الديون صلاحية الوصول إلى التقارير.","credit_loading":"جارٍ تحميل الرصيد…"},
     "page_title": "العملاء والولاء",
     "page_subtitle": "اطّلع على عملائك ونقاط ولائهم وأرصدة ديونهم في مكان واحد.",

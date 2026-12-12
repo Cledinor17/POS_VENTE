@@ -236,9 +236,9 @@ function hasIdentityDocumentFile(input: CreateCustomerInput | UpdateCustomerInpu
   return typeof File !== "undefined" && input.identityDocumentFile instanceof File;
 }
 
-function buildCustomerFormData(input: CreateCustomerInput | UpdateCustomerInput): FormData {
+function buildCustomerFormData(input: CreateCustomerInput | UpdateCustomerInput, updating = false): FormData {
   const formData = new FormData();
-  const payload = "name" in input && input.name !== undefined ? toCreatePayload(input as CreateCustomerInput) : toUpdatePayload(input);
+  const payload = updating ? toUpdatePayload(input) : toCreatePayload(input as CreateCustomerInput);
 
   for (const [key, value] of Object.entries(payload)) {
     if (value === undefined) continue;
@@ -257,7 +257,7 @@ function buildCustomerFormData(input: CreateCustomerInput | UpdateCustomerInput)
       continue;
     }
 
-    formData.append(key, String(value));
+    formData.append(key, typeof value === "boolean" ? (value ? "1" : "0") : String(value));
   }
 
   if (hasIdentityDocumentFile(input)) {
@@ -341,7 +341,7 @@ export async function updateCustomer(
     ? await apiFetch<unknown>(path, {
         method: "POST",
         body: (() => {
-          const formData = buildCustomerFormData(input);
+          const formData = buildCustomerFormData(input, true);
           formData.append("_method", "PUT");
           return formData;
         })(),
