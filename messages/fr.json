@@ -384,6 +384,8 @@
     "warning_ar_summary": "Resume creances"
   },
   "customers": {
+    "optional_details": "Informations facultatives",
+    "quick_create_desc": "Le nom suffit pour créer un client. Complétez les autres informations seulement si nécessaire.",
     "reference": {"table_code":"Code client","table_email":"E-mail","toolbar":"Recherche et actions clients","loyalty_rules":"Règles de fidélité","import":"Importer","table_phone":"Téléphone","table_loyalty":"Points fidélité","table_credit":"Crédit","points_balance":"{count} pts","credit_clear":"À jour","credit_error":"Les soldes des crédits sont indisponibles pour le moment. Rechargez la page pour réessayer.","credit_restricted":"La consultation des crédits nécessite l’accès aux rapports.","credit_loading":"Chargement du solde…"},
     "page_title": "Clients & fidélité",
     "page_subtitle": "Retrouvez vos clients, leurs points de fidélité et leurs crédits en un seul endroit.",
