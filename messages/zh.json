@@ -384,6 +384,8 @@
     "warning_ar_summary": "应收账款摘要"
   },
   "customers": {
+    "optional_details": "可选信息",
+    "quick_create_desc": "只需姓名即可创建客户。其他信息可按需填写。",
     "reference": {"table_code":"客户编号","table_email":"电子邮箱","toolbar":"客户搜索与操作","loyalty_rules":"积分规则","import":"导入","table_phone":"电话","table_loyalty":"忠诚度积分","table_credit":"欠款","points_balance":"{count} 积分","credit_clear":"无欠款","credit_error":"暂时无法获取欠款余额，请重新加载页面再试。","credit_restricted":"查看欠款余额需要报表访问权限。","credit_loading":"正在加载余额…"},
     "page_title": "客户与忠诚度",
     "page_subtitle": "在同一页面查看客户、忠诚度积分和未结清欠款。",
