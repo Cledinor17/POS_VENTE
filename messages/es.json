@@ -384,6 +384,8 @@
     "warning_ar_summary": "Resumen AR"
   },
   "customers": {
+    "optional_details": "Datos opcionales",
+    "quick_create_desc": "El nombre basta para crear un cliente. Añade otros datos solo si es necesario.",
     "reference": {"table_code":"Código de cliente","table_email":"Correo electrónico","toolbar":"Búsqueda y acciones de clientes","loyalty_rules":"Reglas de fidelidad","import":"Importar","table_phone":"Teléfono","table_loyalty":"Puntos de fidelidad","table_credit":"Crédito","points_balance":"{count} pts","credit_clear":"Al día","credit_error":"Los saldos de crédito no están disponibles por el momento. Recarga la página para volver a intentarlo.","credit_restricted":"Se requiere acceso a los informes para ver los saldos de crédito.","credit_loading":"Cargando saldo…"},
     "page_title": "Clientes y fidelidad",
     "page_subtitle": "Encuentra a tus clientes, sus puntos de fidelidad y sus créditos pendientes en un solo lugar.",
